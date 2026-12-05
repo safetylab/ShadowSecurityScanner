@@ -6,6 +6,7 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"strings"
+	"sync"
 	"testing"
 )
 
@@ -96,15 +97,27 @@ func TestUnparseableScoreIsDroppedNotZeroed(t *testing.T) {
 }
 
 func TestMalformedIdentifiersAreNotRequested(t *testing.T) {
-	var asked string
+	// EPSS and KEV are served from separate paths and only EPSS requests are
+	// recorded: the KEV request carries no cve parameter, and the two may
+	// arrive in either order.
+	var (
+		mu    sync.Mutex
+		asked []string
+	)
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		asked = r.URL.Query().Get("cve")
 		w.Header().Set("Content-Type", "application/json")
+		if r.URL.Path == "/kev" {
+			_, _ = w.Write([]byte(`{"vulnerabilities":[]}`))
+			return
+		}
+		mu.Lock()
+		asked = append(asked, r.URL.Query().Get("cve"))
+		mu.Unlock()
 		_, _ = w.Write([]byte(`{"status":"OK","data":[]}`))
 	}))
 	t.Cleanup(srv.Close)
 
-	c := NewClient(WithEPSSBaseURL(srv.URL), WithKEVURL(srv.URL))
+	c := NewClient(WithEPSSBaseURL(srv.URL+"/epss"), WithKEVURL(srv.URL+"/kev"))
 	findings := []Finding{
 		{CVE: "CVE-2021-44228"},
 		{CVE: "not a cve"},
@@ -115,8 +128,10 @@ func TestMalformedIdentifiersAreNotRequested(t *testing.T) {
 	if _, err := Enrich(context.Background(), c, findings); err != nil {
 		t.Fatalf("Enrich: %v", err)
 	}
-	if asked != "CVE-2021-44228" {
-		t.Errorf("requested %q, want only the well-formed identifier", asked)
+	mu.Lock()
+	defer mu.Unlock()
+	if len(asked) != 1 || asked[0] != "CVE-2021-44228" {
+		t.Errorf("EPSS was asked for %q, want only the well-formed identifier", asked)
 	}
 }
 

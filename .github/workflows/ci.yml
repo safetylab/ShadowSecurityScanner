@@ -32,6 +32,9 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
         with:
-          go-version: '1.22'
-      - run: go install golang.org/x/vuln/cmd/govulncheck@latest
+          # govulncheck needs a current Go (v1.10.0 requires 1.26), and the
+          # current release's standard library is what users build against.
+          go-version: 'stable'
+      # Pinned like the actions above, so a new release cannot change the job.
+      - run: go install golang.org/x/vuln/cmd/govulncheck@v1.10.0
       - run: govulncheck ./...
