@@ -15,7 +15,9 @@ few rules exist that an ordinary project would not need.
 ## Getting started
 
 This repository holds the open-source components: `epsskev`, `findings`
-and `sarif`, plus the commands in `cmd/`.
+and `sarif`, the commands in `cmd/`, and the check-pack SDK
+(`tools/nse2pack`, with the format in `docs/check-pack`). The desktop
+app's own source code is not in this repository.
 
 ```bash
 git clone https://github.com/safetylab/ShadowSecurityScanner.git
@@ -27,6 +29,12 @@ go build ./...
 ```
 
 Run the suite before changing anything, so you know the baseline passes.
+The converter in `tools/nse2pack` is Python and has its own tests:
+
+```bash
+cd tools/nse2pack
+python -m unittest discover -s tests -t . -q
+```
 
 Try the commands end to end:
 

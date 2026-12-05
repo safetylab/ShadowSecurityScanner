@@ -28,7 +28,9 @@ In scope — ShadowSecurityScanner itself:
 
 - the scanner and its handling of responses from scanned systems,
 - the open-source components in this repository: `epsskev` (EPSS and
-  CISA KEV enrichment), `findings`, `sarif` (report generation),
+  CISA KEV enrichment), `findings`, `sarif` (report generation), the
+  commands in `cmd/`, and the check-pack SDK (`tools/nse2pack` and the
+  format in `docs/check-pack`),
 - the reporting output, including SARIF consumed by other tools,
 - handling of credentials, targets and scan data.
 
