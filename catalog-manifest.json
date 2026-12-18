@@ -1,0 +1,80 @@
+{
+  "latest_version": 20261220,
+  "packs": [
+    {
+      "source": "cisa_kev",
+      "version": 20261217,
+      "file": "kev.json.gz",
+      "sha256": "675119aff33f446d70630e889cc5766453737a684ab5c8882e745f030e3cec47",
+      "sig": "+KWtw3CCaEcI665r81T2dDaJRYdXDQUBaLRdZK7M2kE0SYytyIJ2krn4GL06W/pK1qyMe7pB34ZuxeVKbqeaCQ==",
+      "entries": 1853
+    },
+    {
+      "source": "probes:nuclei",
+      "version": 20261218,
+      "file": "nuclei_probes.json.gz",
+      "sha256": "b2a7a8ed1a4fa0c43880e97f37fc8a70585dc149fff1e86741b8378c59985556",
+      "sig": "n4/Eh4/s0XiLqJLFegW74Cy4IV2PIVLAF7Uptz0VSh3iFXSqE1t3o2LUOPR//IEJ5e2nu4fLHj/w5UtAyRC0Aw==",
+      "entries": 3519
+    },
+    {
+      "source": "probes:metrics",
+      "version": 20261204,
+      "file": "metrics_probes.json.gz",
+      "sha256": "396011602f667e7eac3a46b69bd2227a12b132a4179d69ebf598dd75724109f1",
+      "sig": "wmbxV3XdSeKTG0+FPSyG3HHUEw/N/ca5xzzHL4usTpZSco0ik7P45ShiTWdGEQXPFdsIDSE/dJNAYq4xtKPeBQ==",
+      "entries": 29
+    },
+    {
+      "source": "sss_chk_2007",
+      "version": 36,
+      "file": "sss_chk.json.gz",
+      "sha256": "c38e78ddd5150859b356aa41fb9bcca9ddd2626e88e22dfc711e79c252afd7b4",
+      "sig": "wnjXv7pvQW3XATZgfsmCTsOHjC2Tuzpq4kNpka3ZxEzfeayixqZV0F2mAUGdYn4R4umqaSW99LQWSSc9JyxxBw==",
+      "entries": 6967,
+      "epss": 622
+    },
+    {
+      "source": "nuclei",
+      "version": 20261220,
+      "file": "nuclei.json.gz",
+      "sha256": "08a3411d2fcfeb257ae36039521522976ece4d77a7f5ad7e72e175ede553b936",
+      "sig": "3M8gN6wLW3a644jt9pfJ7jY6C8IF/vsswPQhj7dMo9UHQUiQsaZa9vlPFyzSidtB47JkQ9VRXkA3a9ANx6mIAw==",
+      "entries": 3519,
+      "epss": 319
+    },
+    {
+      "source": "nginx_advisories",
+      "version": 20261124,
+      "file": "nginx_advisories.json.gz",
+      "sha256": "da30a0a7c6f806958d865af5d8b448c874aa69d386a9a6e26ece205db867e6ac",
+      "sig": "7A00IQH0JkK+yMbMmT44xOnrqHiHdmiFhs/XRENtm01YjV2etBFMBEtmT/RURg0CFYnikOUdDUfmDFbLfrmGBA==",
+      "entries": 77,
+      "epss": 77
+    },
+    {
+      "source": "cve_rules",
+      "version": 109,
+      "file": "cverules.json",
+      "sha256": "15b9fa03337bbf40b6a8680114057b377a91c04a87dfe8737f2d516edff198f9",
+      "sig": "kgh7oMS5lvyirIYF7D9agn6B5hHCdDAmYNBGrD28LABd+7cs6yzLzSNiwQOwW3ntTrTHUOzF/1T3qhMxWw1PDg==",
+      "entries": 47664
+    },
+    {
+      "source": "exploitdb",
+      "version": 20261216,
+      "file": "exploitdb.json.gz",
+      "sha256": "b7bf11d670c12ecffb665794fb122249a5582229be7dae20c90c24014af4a148",
+      "sig": "dOy95w1L89B3MXVqMK9pxcYxBpUFY0KXPHMxqUNr1E6XVBVYSKDdOUnOcjCkl9FwnMiIgp0rnYXRYxVy4TKGAA==",
+      "entries": 28163
+    },
+    {
+      "source": "metasploit",
+      "version": 7298,
+      "file": "metasploit.json.gz",
+      "sha256": "f8ce4881af7e58bde18f8197a1a322d13990dd5b675c5d80e2dd9de438c2a392",
+      "sig": "STXuN86ZH29j6R2LXaUQYrXmc4CrdmBUXONkikarVbJHBkQA/c4ArEgwxyFWKQKCdYRqaVwT3s7ABowk+U19AA==",
+      "entries": 3275
+    }
+  ]
+}
