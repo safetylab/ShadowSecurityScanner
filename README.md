@@ -15,6 +15,9 @@ self-contained desktop app for **Windows, macOS and Linux**. No cloud, no agents
 - 🌐 **Website & docs:** https://shadowsecurityscanner.com/
 - 📊 **vs Nessus & OpenVAS:** https://shadowsecurityscanner.com/compare/
 - 📘 **Guides:** https://shadowsecurityscanner.com/guides/
+- 🎬 **Demo video:** https://shadowsecurityscanner.com/demo/ (56 seconds, a scan of 11 hosts)
+
+[![ShadowSecurityScanner dashboard after a scan of 11 lab hosts: the Fix First list puts findings on the CISA KEV catalog and with public exploits at the top](docs/images/dashboard.webp)](https://shadowsecurityscanner.com/demo/)
 
 > **Open-core.** The desktop app is free to use; its core exploit-aware components are
 > open-source (MIT) and live in this repository — read, audit and reuse them below.
